@@ -1,5 +1,6 @@
 import { useAnalytics } from '@documenso/lib/client-only/hooks/use-analytics';
 import { useOptionalSession } from '@documenso/lib/client-only/providers/session';
+import { env } from '@documenso/lib/utils/env';
 import { cn } from '@documenso/ui/lib/utils';
 import { Button } from '@documenso/ui/primitives/button';
 import { i18n } from '@lingui/core';
@@ -27,6 +28,8 @@ export function meta() {
  */
 export default function RecipientLayout({ matches }: Route.ComponentProps) {
   const { sessionData } = useOptionalSession();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const sourceUrl = (env as any)('NEXT_PUBLIC_JKW_SOURCE_URL') as string | undefined;
 
   // Hide the header for signing routes.
   const hideHeader = matches.some(
@@ -45,6 +48,16 @@ export default function RecipientLayout({ matches }: Route.ComponentProps) {
       >
         <Outlet />
       </main>
+
+      {/* JKW fork (AGPL-3.0 section 13): offer the source of this modified Documenso to everyone who uses it. */}
+      {sourceUrl && (
+        <footer className="px-4 py-3 text-center text-muted-foreground text-xs">
+          Signing runs on a modified version of Documenso, free software under the AGPL-3.0.{' '}
+          <a className="underline" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+            Source code
+          </a>
+        </footer>
+      )}
     </div>
   );
 }

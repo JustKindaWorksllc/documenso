@@ -46,4 +46,7 @@ const handler = handle(build, server, { getLoadContext });
 
 const port = parseInt(process.env.PORT || '3000', 10);
 
-serve({ fetch: handler.fetch, port });
+// JKW fork: bind to HOST (default 127.0.0.1 - this PC only)
+const hostname = process.env.HOST || '127.0.0.1';
+
+serve({ fetch: handler.fetch, port, hostname });
